@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enchev 3D шоурум — версии</title>
+<style>
+/* VOICE: showroom floor at night, calm and premium
+   IDEA: a dealer's spec board listing each build of the showroom
+   PICTURE: a car silhouette split into day half and night half
+   COLOUR and TYPE: near-black ground, white, Porsche red #d5001c accent; Inter Tight + Inter
+   LAYOUT: hero with split picture, then version cards in a row, then how-to */
+:root{color-scheme:dark;--bg:#0b0c10;--ink:#f4f4f5;--mut:#a1a1aa;--line:rgba(255,255,255,.12);--card:#14161c;--red:#d5001c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{font-size:13px;color:var(--mut)}
+h1{font:500 clamp(34px,5vw,52px)/1.05 "Inter Tight",sans-serif;margin:8px 0 14px;text-wrap:balance}
+.lead{color:#d4d4d8;max-width:46ch;margin:0}
+.pic{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card.new{border-color:rgba(213,0,28,.55)}
+.tag{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.tag b{color:#fff;font-weight:500;background:var(--red);padding:1px 8px;border-radius:999px}
+.card h2{font:500 26px/1.1 "Inter Tight",sans-serif;margin:0}
+.card ul{margin:0;padding-left:18px;color:#d4d4d8;font-size:15px}
+.card li{margin:3px 0}
+.open{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:11px;background:#fff;color:#09090b;font-weight:600;text-decoration:none}
+.open:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.card.soon{border-style:dashed;opacity:.75}
+h3{font:500 22px/1.2 "Inter Tight",sans-serif;margin:0 0 12px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;color:#d4d4d8;font-size:15px}
+.how p{margin:0}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.beam{animation:b 4s ease-in-out infinite alternate}@keyframes b{from{opacity:.55}to{opacity:1}}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div>
+    <div class="kick">Enchev Auctions · 1 декември 2026</div>
+    <h1>3D шоурум с Ден / Нощ: всички версии</h1>
+    <p class="lead">Нашата версия на шоурума от porsche.com. Във v3 вашето 911 GT3 е вградено в реални фонове и се зарежда само. v1 и v2 са по-ранните версии с демо кола.</p>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbbe8"/><stop offset=".62" stop-color="#eef1f4"/><stop offset=".62" stop-color="#c9cdd2"/><stop offset="1" stop-color="#b9bec4"/></linearGradient>
+        <linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01030a"/><stop offset=".62" stop-color="#101a2e"/><stop offset=".62" stop-color="#0b0d12"/><stop offset="1" stop-color="#050608"/></linearGradient>
+        <radialGradient id="g"><stop offset="0" stop-color="#eef3ff" stop-opacity=".9"/><stop offset="1" stop-color="#eef3ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef3ff" stop-opacity=".55"/><stop offset="1" stop-color="#eef3ff" stop-opacity="0"/></linearGradient>
+        <clipPath id="L"><rect width="320" height="400"/></clipPath>
+        <clipPath id="R"><rect x="320" width="320" height="400"/></clipPath>
+        <g id="car">
+          <ellipse cx="300" cy="300" rx="215" ry="16" fill="#000" opacity=".35"/>
+          <path d="M95 282 L90 240 Q98 205 150 200 Q230 150 290 148 Q350 148 395 190 L500 214 Q528 220 530 250 L528 282 Z" fill="#b5121b"/>
+          <path d="M175 202 Q235 162 290 160 Q340 160 380 192 Z" fill="#0b0f14"/>
+          <path d="M100 232 Q300 214 525 236" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+          <circle cx="170" cy="284" r="34" fill="#111"/><circle cx="170" cy="284" r="21" fill="#cfd3d8"/>
+          <circle cx="440" cy="284" r="34" fill="#111"/><circle cx="440" cy="284" r="21" fill="#cfd3d8"/>
+          <ellipse cx="512" cy="228" rx="12" ry="8" fill="#dde3ea"/>
+          <rect x="88" y="222" width="10" height="8" rx="2" fill="#7a0000"/>
+        </g>
+      </defs>
+      <g clip-path="url(#L)"><rect width="640" height="400" fill="url(#d)"/><circle cx="90" cy="70" r="26" fill="#fff4d6"/><use href="#car"/></g>
+      <g clip-path="url(#R)"><rect width="640" height="400" fill="url(#n)"/>
+        <g fill="#fff"><circle cx="400" cy="40" r="1.4"/><circle cx="470" cy="80" r="1"/><circle cx="560" cy="35" r="1.6"/><circle cx="610" cy="110" r="1"/><circle cx="360" cy="95" r="1"/><circle cx="520" cy="130" r="1.2"/></g>
+        <use href="#car"/>
+        <path class="beam" d="M520 228 L640 300 L640 360 L515 236 Z" fill="url(#beam)"/>
+        <ellipse class="beam" cx="600" cy="318" rx="70" ry="12" fill="#eef3ff" opacity=".25"/>
+        <circle cx="512" cy="228" r="26" fill="url(#g)"/>
+        <circle cx="93" cy="226" r="16" fill="#ff2020" opacity=".55"/>
+      </g>
+      <line x1="320" y1="0" x2="320" y2="400" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+      <g font-family="Inter,sans-serif" font-size="14" font-weight="500"><text x="20" y="384" fill="#10223a">Ден</text><text x="580" y="384" fill="#fff">Нощ</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band">
+  <div class="grid">
+    <article class="card">
+      <div class="tag"><span>v1 · 03:41</span></div>
+      <h2>Ден / Нощ</h2>
+      <ul>
+        <li>Плавен преход между ден и нощ: небе, звезди, мокър асфалт</li>
+        <li>Нощем фаровете светят на земята, а стоповете светят червено</li>
+        <li>Изгледи 3/4, отпред, отстрани, отзад, отгоре и 360°</li>
+        <li>Зареждане на ваш .glb, бутон „Обърни“, снимка</li>
+      </ul>
+      <a class="open" href="v1.html">Отвори v1</a>
+    </article>
+    <article class="card">
+      <div class="tag"><span>v2 · 03:46</span></div>
+      <h2>Конфигуратор + лот</h2>
+      <ul>
+        <li>Всичко от v1</li>
+        <li>Цветове, фарове авто/вкл/изкл</li>
+        <li>Карта на лота с оферта и обратно броене (ДЕМО)</li>
+      </ul>
+      <a class="open" href="v2.html">Отвори v2</a>
+    </article>
+    <article class="card new">
+      <div class="tag"><span>v3 · 04:10</span><b>Последна</b></div>
+      <h2>Вашият GT3 в реална сцена</h2>
+      <ul>
+        <li>Вашият gt3-web.glb е вграден и се зарежда сам</li>
+        <li>Истински HDRI фонове: Град, Площад, Кариера, Залез. Нощта е реална нощна сцена</li>
+        <li>Нощем светят фаровете и задната светлинна лента, с отблясъци на земята</li>
+        <li>Смяната на цвета пребоядисва само боята на скана. Отраженията и детайлите се запазват</li>
+        <li>Сенки под колата, изгледи без минаване през нея, подредба за телефон</li>
+      </ul>
+      <a class="open" href="v3.html">Отвори v3</a>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <h3>Как да се види вашият GT3</h3>
+  <div class="how">
+    <p><strong>От телефона:</strong> отвори v3. Моделът (9,6 MB) и фоновете се зареждат сами. При първото отваряне има лента за зареждане.</p>
+    <p><strong>На компютъра:</strong> разархивирай enchev-showroom-v3.zip и пусни start.bat. Отваря се localhost:3002. Всичко е вътре и не трябва интернет.</p>
+    <p><strong>Управление:</strong> влачи, за да въртиш, и щипни или скролни за мащаб. N сменя ден/нощ, L сменя фаровете.</p>
+  </div>
+  <p class="note">Офертите и таймерът в картата на лота са демонстрационни. Няма реални наддавания. HDRI фоновете са от Poly Haven (CC0), взети от репото на three.js в GitHub.</p>
+</section>
+</body>
+</html>
