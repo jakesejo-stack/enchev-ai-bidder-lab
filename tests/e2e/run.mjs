@@ -490,6 +490,8 @@ await run('DAVID audio slot: your recorded clip plays instead of the synthetic v
   expect(!spoken.some((t) => t.includes('Чувам ли')), 'clip used, not TTS: ' + spoken.join(' | '));
   expect((await text(p, 'quote')).includes('Чувам ли'), 'caption still shows the amount');
   await p.click('.sidenav a[data-nav="settings"]');
+  // The settings view renders after the click; wait for it instead of reading once (was a race).
+  await p.waitForFunction(() => (document.querySelector('[data-ref="audioInfo"]')?.textContent || '').includes('1 от 16'), null, { timeout: 3000 }).catch(() => {});
   expect((await text(p, 'audioInfo')).includes('1 от 16'), 'settings show 1 of 16 clips');
 });
 
