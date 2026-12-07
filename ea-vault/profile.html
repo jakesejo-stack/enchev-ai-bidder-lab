@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A0FA0">
+<title>Vault passcode · Profile · EA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ea-theme.css">
+</head>
+<body class="ea-body">
+<main class="ea-theme ea-theme--vault has-tabbar">
+  <div class="ea-vault-layout">
+    <section class="ea-vault" aria-labelledby="t">
+      <div id="hdr"></div>
+      <div class="ea-vault__lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/><path d="M15 8l2 2"/></svg>
+      </div>
+      <h1 class="ea-vault__title" id="t">Vault passcode</h1>
+      <p class="ea-vault__text" id="step">Loading…</p>
+      <div class="ea-pin" id="dots" aria-live="polite"></div>
+      <p class="ea-vault__msg" id="msg" role="alert"></p>
+      <div class="ea-keypad" id="pad"></div>
+      <p class="ea-note ea-note--light" id="reset">Your passcode is never shown or sent back to you. It's stored only as a secure hash.<br>
+        Forgot it? On the live site you'll reset it by signing in to your account again. In this preview, clear this site's data on your device.</p>
+    </section>
+  </div>
+  <p class="ea-sandbox-note"><span class="ea-badge">Sandbox</span> Preview build. No real money.</p>
+</main>
+<div id="tabs"></div>
+<script src="/app.js"></script>
+<script>
+(async () => {
+  document.getElementById('hdr').innerHTML = EA.header({ back: '/wallet' });
+  document.getElementById('tabs').innerHTML = `<div class="ea-theme ea-theme--bare">${EA.tabbar('profile')}</div>`;
+  const step = document.getElementById('step');
+  const msg = document.getElementById('msg');
+  const next = EA.safeNext('/wallet');
+  const s = await EA.api();
+  if (s.error) { step.textContent = s.error; return; }
+
+  let phase = s.hasPin ? 'current' : 'new';
+  let currentPin = '', newPin = '';
+  const labels = {
+    current: 'Enter your current passcode.',
+    new: s.hasPin ? 'Choose your new 6-digit passcode.' : 'Choose a 6-digit passcode for your vault.',
+    confirm: 'Enter the same passcode again to confirm.',
+  };
+  const show = () => { step.textContent = labels[phase]; };
+  show();
+
+  EA.pinPad({
+    dotsEl: document.getElementById('dots'),
+    padEl: document.getElementById('pad'),
+    onComplete: async (pin) => {
+      msg.textContent = '';
+      if (phase === 'current') { currentPin = pin; phase = 'new'; show(); return true; }
+      if (phase === 'new') { newPin = pin; phase = 'confirm'; show(); return true; }
+      if (pin !== newPin) {
+        msg.textContent = "The passcodes don't match. Start again.";
+        phase = 'new'; newPin = ''; show(); return false;
+      }
+      const r = await EA.api({ action: 'set', pin: newPin, currentPin: currentPin || undefined });
+      if (r.ok) {
+        step.textContent = 'Passcode saved.';
+        EA.toast('Passcode saved');
+        setTimeout(() => location.replace(next), 700);
+        return true;
+      }
+      msg.textContent = r.error || 'Something went wrong.';
+      phase = s.hasPin && /current/i.test(r.error || '') ? 'current' : 'new';
+      if (phase === 'current') currentPin = '';
+      newPin = ''; show();
+      return false;
+    },
+  });
+})();
+</script>
+</body>
+</html>

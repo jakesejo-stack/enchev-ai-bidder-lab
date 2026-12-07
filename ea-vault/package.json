@@ -1,0 +1,7 @@
+{
+  "name": "enchev-ai-bidder-lab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "EA Bidding Vault (passcode), Wallet and Payment Methods. Preview / Sandbox only.",
+  "engines": { "node": ">=18" }
+}
